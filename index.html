@@ -1,153 +1,99 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Agosto Online School</title>
-
-<style>
-
-body{
-    margin:0;
-    padding:0;
-    font-family:Arial,sans-serif;
-    background:#f2f2f2;
-}
-
-.container{
-    width:90%;
-    max-width:400px;
-    margin:20px auto;
-    background:white;
-    padding:20px;
-    border-radius:15px;
-    box-shadow:0 0 10px rgba(0,0,0,0.2);
-}
-
-.school-image{
-    width:100%;
-    border-radius:10px;
-    margin-bottom:15px;
-}
-
-h1{
-    text-align:center;
-    color:#1b1b3a;
-}
-
-p{
-    text-align:center;
-    color:gray;
-}
-
-input, textarea{
-    width:100%;
-    padding:12px;
-    margin-top:10px;
-    border:1px solid #ccc;
-    border-radius:8px;
-    font-size:16px;
-    box-sizing:border-box;
-}
-
-button{
-    width:100%;
-    padding:12px;
-    margin-top:15px;
-    border:none;
-    background:#1b1b3a;
-    color:white;
-    font-size:18px;
-    border-radius:8px;
-}
-
-button:hover{
-    background:#333399;
-}
-
-.footer{
-    text-align:center;
-    margin-top:15px;
-    color:gray;
-}
-
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agosto Online School</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+        }
+        .container {
+            width: 90%;
+            max-width: 400px;
+            margin: 20px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+        .school-image {
+            width: 100%;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+        h1 {
+            text-align: center;
+            color: #1b1b3a;
+        }
+        p {
+            text-align: center;
+            color: gray;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 15px;
+            border: none;
+            background: #1b1b3a;
+            color: white;
+            font-size: 18px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #333399;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 15px;
+            color: gray;
+        }
+    </style>
 </head>
-
 <body>
 
 <div class="container">
+    <!-- Ensure this image file is in the same folder as this HTML file on your phone -->
+    <img src="1774344333592.png" class="school-image" alt="Agosto Online School">
+    
+    <h1>Agosto Online School</h1>
+    <p>Student Registration</p>
 
-<!-- CHANGE school.jpg TO YOUR IMAGE NAME -->
+    <!-- Submits safely and freely to Web3Forms backend -->
+    <form action="https://api.web3forms.com/submit" method="POST">
+        
+        <!-- Your specific Web3Forms Key -->
+        <input type="hidden" name="access_key" value="eb9fa50e-858a-4483-bbab-b87a026fe159">
 
-    <img src="1774344333592.png" class="school-image">
+        <input type="text" name="name" placeholder="Full Name" required>
+        <input type="tel" name="phone" placeholder="Phone Number" required>
+        <input type="email" name="email" placeholder="Email Address" required>
+        <input type="text" name="admission" placeholder="Admission Number" required>
+        <textarea name="feedback" rows="5" placeholder="Feedback About The Course" required></textarea>
+        
+        <!-- Optional: Redirects back to a nice success page after submission -->
+        <input type="hidden" name="redirect" value="https://web3forms.com/success">
 
-<h1>Agosto Online School</h1>
+        <button type="submit">Register</button>
+    </form>
 
-<p>Student Registration & Login</p>
-
-<form id="studentForm">
-
-<input type="text" name="name" placeholder="Full Name" required>
-
-<input type="tel" name="phone" placeholder="Phone Number" required>
-
-<input type="email" name="email" placeholder="Email Address" required>
-
-<input type="text" name="admission" placeholder="Admission Number" required>
-
-<textarea name="feedback" rows="5" placeholder="Feedback About The Course" required></textarea>
-
-<button type="submit">Register / Login</button>
-
-</form>
-
-<div class="footer">
-Learn Computer Skills Anytime
+    <div class="footer">
+        Learn Computer Skills Anytime
+    </div>
 </div>
-
-</div>
-
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-
-<script>
-
-emailjs.init("ueWiMqUyylvctzmkJ");
-
-document.getElementById("studentForm").addEventListener("submit", function(e){
-
-e.preventDefault();
-
-emailjs.send("service_r4cwtz4","template_5pqqtun",{
-
-name:this.name.value,
-phone:this.phone.value,
-email:this.email.value,
-admission:this.admission.value,
-feedback:this.feedback.value
-
-})
-
-.then(function(){
-
-alert("Registration Successful");
-
-document.getElementById("studentForm").reset();
-
-},
-
-function(error){
-
-alert("Failed To send Contact Augustine @facecebook page agostokigo backup");
-
-console.log(error);
-
-});
-
-});
-
-</script>
 
 </body>
 </html>
